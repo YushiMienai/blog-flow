@@ -1,0 +1,70 @@
+/* Article Card styles */
+.articleCard {
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.articleCard:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.articleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.articleTitle {
+    flex: 1;
+    font-weight: 600;
+    color: #111827;
+}
+
+.articleDate {
+    white-space: nowrap;
+    margin-left: 1rem;
+    color: #6b7280;
+}
+
+.articleExcerpt {
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.articleFooter {
+    align-items: center;
+}
+
+.articleComments {
+    color: #6b7280;
+}
+
+/* Article Actions */
+.actionButtons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Article Detail Page */
+.articleDetail {
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.articleDetailTitle {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.articleContent {
+    max-width: none;
+}
+
+.articleText {
+    white-space: pre-line;
+    color: #374151;
+    line-height: 1.75;
+}

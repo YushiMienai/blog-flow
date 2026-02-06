@@ -1,0 +1,13 @@
+/* Spacing */
+.mb2 { margin-bottom: 0.5rem; }
+.mb4 { margin-bottom: 1rem; }
+.mb6 { margin-bottom: 1.5rem; }
+.mb8 { margin-bottom: 2rem; }
+
+.p4 { padding: 1rem; }
+.p6 { padding: 1.5rem; }
+
+/* Text */
+.textSm { font-size: 0.875rem; }
+.textGray { color: #6b7280; }
+.textCenter { text-align: center; }

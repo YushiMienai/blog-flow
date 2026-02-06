@@ -1,0 +1,54 @@
+/* Layout */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.flexRow {
+    display: flex;
+    align-items: center;
+}
+
+.flexBetween {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flexCol {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.gridCols1 { grid-template-columns: 1fr; }
+.gridCols2 { grid-template-columns: repeat(2, 1fr); }
+.gridCols3 { grid-template-columns: repeat(3, 1fr); }
+
+/* App-specific styles */
+.appContainer {
+    min-height: 100vh;
+    background-color: #f9fafb;
+}
+
+/* Main content */
+.mainContent {
+    flex: 1;
+}
+
+/* Page containers */
+.pageContainer {
+    padding: 2rem 0;
+}
+
+.formWrapper {
+    max-width: 48rem;
+    margin: 0 auto;
+}

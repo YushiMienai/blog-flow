@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: blogflow-backend
+    restart: unless-stopped
+    environment:
+      - DB_HOST=mysql
+      - DB_DATABASE=blogflow
+      - DB_USERNAME=blogflow_user
+      - DB_PASSWORD=secret
+    volumes:
+      - ./backend:/var/www
+      - ./backend/storage:/var/www/storage
+    networks:
+      - blogflow-network
+    depends_on:
+      - mysql
+
+  frontend:
+    build: ./frontend
+    container_name: blogflow-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - blogflow-network
+    depends_on:
+      - backend
+
+  mysql:
+    image: mysql:8.0
+    container_name: blogflow-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: blogflow
+      MYSQL_ROOT_PASSWORD: u@ZMfD6-8oxeiy2R
+      MYSQL_PASSWORD: u@ZMfD6-8oxeiy2R
+      MYSQL_USER: blogflow_user
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - blogflow-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: blogflow-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./backend/public:/var/www/backend/public
+    networks:
+      - blogflow-network
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+
+networks:
+  blogflow-network:
+    driver: bridge
